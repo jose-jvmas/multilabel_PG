@@ -95,9 +95,9 @@ class MRSP2():
 		for src_index in range(len(indexes)):
 			for dst_index in range(src_index+1, len(indexes)):
 				if np.all(self.y[src_index] == self.y[dst_index]):
-					d_equal.append(self.distances_dict[src_index][dst_index])
+					d_equal.append(self.distances_dict[indexes[src_index]][indexes[dst_index]])
 				else:
-					d_different.append(self.distances_dict[src_index][dst_index])
+					d_different.append(self.distances_dict[indexes[src_index]][indexes[dst_index]])
 
 		ov = np.nan_to_num(np.average(d_different)/np.average(d_equal))
 
